@@ -1279,5 +1279,145 @@
   "level": "Level 8",
   "file": "books/0207.json",
   "thumb": "books/thumb-0207.webp"
+ },
+ {
+  "no": "0208",
+  "title": "The Flying Carpet",
+  "level": "Level 8",
+  "file": "books/0208.json",
+  "thumb": "books/thumb-0208.webp"
+ },
+ {
+  "no": "0209",
+  "title": "A Day in London",
+  "level": "Level 8",
+  "file": "books/0209.json",
+  "thumb": "books/thumb-0209.webp"
+ },
+ {
+  "no": "0210",
+  "title": "Victorian Adventure",
+  "level": "Level 8",
+  "file": "books/0210.json",
+  "thumb": "books/thumb-0210.webp"
+ },
+ {
+  "no": "0211",
+  "title": "Pocket Money",
+  "level": "Level 8",
+  "file": "books/0211.json",
+  "thumb": "books/thumb-0211.webp"
+ },
+ {
+  "no": "0212",
+  "title": "The Evil Genie",
+  "level": "Level 8",
+  "file": "books/0212.json",
+  "thumb": "books/thumb-0212.webp"
+ },
+ {
+  "no": "0213",
+  "title": "Save Floppy!",
+  "level": "Level 8",
+  "file": "books/0213.json",
+  "thumb": "books/thumb-0213.webp"
+ },
+ {
+  "no": "0214",
+  "title": "What Was It Like?",
+  "level": "Level 8",
+  "file": "books/0214.json",
+  "thumb": "books/thumb-0214.webp"
+ },
+ {
+  "no": "0215",
+  "title": "Flood!",
+  "level": "Level 8",
+  "file": "books/0215.json",
+  "thumb": "books/thumb-0215.webp"
+ },
+ {
+  "no": "0216",
+  "title": "Egyptian Adventure",
+  "level": "Level 8",
+  "file": "books/0216.json",
+  "thumb": "books/thumb-0216.webp"
+ },
+ {
+  "no": "0217",
+  "title": "Green Island",
+  "level": "Level 9",
+  "file": "books/0217.json",
+  "thumb": "books/thumb-0217.webp"
+ },
+ {
+  "no": "0218",
+  "title": "Storm Castle",
+  "level": "Level 9",
+  "file": "books/0218.json",
+  "thumb": "books/thumb-0218.webp"
+ },
+ {
+  "no": "0219",
+  "title": "Superdog",
+  "level": "Level 9",
+  "file": "books/0219.json",
+  "thumb": "books/thumb-0219.webp"
+ },
+ {
+  "no": "0220",
+  "title": "The Litter Queen",
+  "level": "Level 9",
+  "file": "books/0220.json",
+  "thumb": "books/thumb-0220.webp"
+ },
+ {
+  "no": "0222",
+  "title": "Survival Adventure",
+  "level": "Level 9",
+  "file": "books/0222.json",
+  "thumb": "books/thumb-0222.webp"
+ },
+ {
+  "no": "0223",
+  "title": "The Blue Eye",
+  "level": "Level 9",
+  "file": "books/0223.json",
+  "thumb": "books/thumb-0223.webp"
+ },
+ {
+  "no": "0224",
+  "title": "Rescue!",
+  "level": "Level 9",
+  "file": "books/0224.json",
+  "thumb": "books/thumb-0224.webp"
+ },
+ {
+  "no": "0225",
+  "title": "Dutch Adventure",
+  "level": "Level 9",
+  "file": "books/0225.json",
+  "thumb": "books/thumb-0225.webp"
+ },
+ {
+  "no": "0226",
+  "title": "The Finest in the Land",
+  "level": "Level 9",
+  "file": "books/0226.json",
+  "thumb": "books/thumb-0226.webp"
+ },
+ {
+  "no": "0227",
+  "title": "The Flying Machine",
+  "level": "Level 9",
+  "file": "books/0227.json",
+  "thumb": "books/thumb-0227.webp"
+ },
+ {
+  "no": "0228",
+  "title": "Key Trouble",
+  "level": "Level 9",
+  "file": "books/0228.json",
+  "thumb": "books/thumb-0228.webp"
  }
 ]
