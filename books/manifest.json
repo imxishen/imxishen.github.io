@@ -1,5 +1,54 @@
 [
  {
+  "no": "0013",
+  "title": "Who Is It?",
+  "level": "Level 1",
+  "file": "books/0013.json",
+  "thumb": "books/thumb-0013.webp"
+ },
+ {
+  "no": "0014",
+  "title": "Floppy, Floppy",
+  "level": "Level 1",
+  "file": "books/0014.json",
+  "thumb": "books/thumb-0014.webp"
+ },
+ {
+  "no": "0015",
+  "title": "Six in a Bed",
+  "level": "Level 1",
+  "file": "books/0015.json",
+  "thumb": "books/thumb-0015.webp"
+ },
+ {
+  "no": "0016",
+  "title": "A Good Trick",
+  "level": "Level 1",
+  "file": "books/0016.json",
+  "thumb": "books/thumb-0016.webp"
+ },
+ {
+  "no": "0017",
+  "title": "Fun at the Beach",
+  "level": "Level 1",
+  "file": "books/0017.json",
+  "thumb": "books/thumb-0017.webp"
+ },
+ {
+  "no": "0018",
+  "title": "The Pancake",
+  "level": "Level 1",
+  "file": "books/0018.json",
+  "thumb": "books/thumb-0018.webp"
+ },
+ {
+  "no": "0019",
+  "title": "Is It?",
+  "level": "Level 1",
+  "file": "books/0019.json",
+  "thumb": "books/thumb-0019.webp"
+ },
+ {
   "no": "0020",
   "title": "Get On",
   "level": "Level 1",
