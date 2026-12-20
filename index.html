@@ -57,6 +57,8 @@ body.shelf-closed .shelf-open-btn{display:flex}
 .sent{display:flex;align-items:center;gap:10px;text-align:left;background:#fdf6de;border:1.5px solid #ead9ae;border-radius:14px;padding:14px;font-size:19px;font-weight:600;line-height:1.35;color:var(--ink)}
 .sent .sp{flex:none;width:34px;height:34px;border-radius:50%;background:var(--green);display:flex;align-items:center;justify-content:center}
 .sent.playing{background:#dff2e4;border-color:var(--green)}
+.sent .lk{display:inline-block;width:.5em;height:.3em;border-bottom:2.5px solid var(--green);border-radius:0 0 .5em .5em;vertical-align:-.22em;margin:0 .03em}
+.sent .wk{color:#a08c5a;border-bottom:2px dotted #c9b98a}
 .pager{display:flex;gap:10px}
 .pager button{flex:1;padding:13px;border-radius:12px;border:1.5px solid #d8cdb0;background:#fff8e6;font-size:16px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:7px;color:var(--ink)}
 .pager button:disabled{opacity:.38;cursor:default}
@@ -252,6 +254,8 @@ body.shelf-closed .shelf-open-btn{display:flex}
           <div class="set-div"></div>
           <div class="set-row"><div class="tx"><b>连续播放</b><span>读完一本，自动读下一本</span></div><span class="switch"><input type="checkbox" id="chainToggleD"><span class="tr"></span></span></div>
           <div class="chain-chips" id="chainChipsD"><button data-v="seq">顺序</button><button data-v="rand">随机</button></div>
+          <div class="set-div"></div>
+          <div class="set-row"><div class="tx"><b>连读标注</b><span>标出连读弧线和弱读词</span></div><span class="switch"><input type="checkbox" id="linkToggleD"><span class="tr"></span></span></div>
         </div>
       </div>
     </section>
@@ -270,6 +274,9 @@ body.shelf-closed .shelf-open-btn{display:flex}
   </div>
   <div class="auto-row"><span>翻页自动读</span>
     <span class="switch"><input type="checkbox" id="autoToggleM" checked><span class="tr"></span></span>
+  </div>
+  <div class="auto-row"><span>连读标注</span>
+    <span class="switch"><input type="checkbox" id="linkToggleM"><span class="tr"></span></span>
   </div>
 </div>
 <script>
@@ -465,6 +472,47 @@ async function runChain(token){
 }
 function startChain(){ stopSeq(); chainActive = true; fullMode = true; setFullBtn(); runChain(++seqToken); }
 
+/* ---- linking annotation （连读标注）: arc between linked words, weak forms dotted.
+   Rule-based on spelling: consonant-final (or linking-r / glide vowel-final)
+   word + vowel-initial word links, unless punctuation pauses between them. ---- */
+let linkMarks = false;
+try { linkMarks = localStorage.getItem('ort-link-marks') === '1'; } catch(_){}
+const WEAK_ALWAYS = new Set(['a','an','the','and','at','of','to','for']);
+const WEAK_MID = new Set(['from','was','were','are','am','as','than','but','or','her','him','them','us','your','can','could','would','should','must','shall','do','does','some']);
+function startsVowelSound(w){
+  if (/^(one|once|unicorn|uniform|unit|united|university|union|unique|use|usual|eu|ewe)/.test(w)) return false;
+  if (/^(hour|honest|honour|heir)/.test(w)) return true;
+  return /^[aeiou]/.test(w);
+}
+function endsLinkable(w){
+  if (['the','she','he','we','be','me','i'].includes(w)) return true;  // vowel-final, j-glide
+  if (/r$|re$/.test(w)) return true;                                   // British linking r
+  if (/[yw]$/.test(w)) return true;                                    // j/w glide
+  if (/[aou]$/.test(w)) return true;                                   // vowel-final (intrusive r after a)
+  if (/ee$|ie$|ye$|oe$|ue$/.test(w)) return true;                      // vowel digraph + silent e
+  if (/[^aeiou]e$/.test(w)) return true;                               // consonant + silent e: come, take
+  if (/[^aeiou]$/.test(w)) return true;                                // plain consonant final
+  return false;
+}
+function escHtml(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function annotateSentence(text){
+  const toks = text.split(/\s+/).filter(Boolean);
+  const core = t => t.replace(/^[^A-Za-z']+/, '').replace(/[^A-Za-z']+$/, '').toLowerCase();
+  let html = '';
+  toks.forEach((tok, i) => {
+    const w = core(tok);
+    const weak = WEAK_ALWAYS.has(w) || (i > 0 && WEAK_MID.has(w));
+    if (i > 0){
+      const prev = toks[i-1], pw = core(prev);
+      const paused = /[,.!?;:—–]$/.test(prev.replace(/["”’']+$/, ''));
+      const linked = !paused && pw && w && endsLinkable(pw) && startsVowelSound(w);
+      html += linked ? '<span class="lk"></span><wbr>' : ' ';
+    }
+    html += weak ? '<span class="wk">' + escHtml(tok) + '</span>' : escHtml(tok);
+  });
+  return html;
+}
+
 /* ---- render ---- */
 function pageLabel(){ return page === 0 ? '封面' : (page + ' / ' + storyTotal()); }
 function render(){
@@ -487,7 +535,8 @@ function render(){
   cur().sentences.forEach(s => {
     const btn = document.createElement('button'); btn.className = 'sent';
     const sp = document.createElement('span'); sp.className = 'sp'; sp.innerHTML = IC.spk;
-    const tx = document.createElement('span'); tx.textContent = s.text;
+    const tx = document.createElement('span');
+    if (linkMarks) tx.innerHTML = annotateSentence(s.text); else tx.textContent = s.text;
     btn.appendChild(sp); btn.appendChild(tx);
     btn.onclick = () => { stopSeq(); playAudioFile(s.audio, btn); };
     box.appendChild(btn);
@@ -687,6 +736,15 @@ function syncLoop(){ document.querySelectorAll('#loopRowM button').forEach(b => 
 bindLoop($('loopRowM')); syncLoop();
 function bindAuto(el, other){ el.addEventListener('change', () => { autoRead = el.checked; other.checked = autoRead; }); }
 bindAuto($('autoToggle'), $('autoToggleM')); bindAuto($('autoToggleM'), $('autoToggle'));
+function bindLink(el, other){
+  el.checked = linkMarks;
+  el.addEventListener('change', () => {
+    linkMarks = el.checked; other.checked = linkMarks;
+    try { localStorage.setItem('ort-link-marks', linkMarks ? '1' : '0'); } catch(_){}
+    if (bookData) render();
+  });
+}
+bindLink($('linkToggleD'), $('linkToggleM')); bindLink($('linkToggleM'), $('linkToggleD'));
 $('fullBtn').onclick = () => { fullMode ? stopSeq() : startFull(); };
 $('fabFull').onclick = () => { fullMode ? stopSeq() : startFull(); };
 /* shelf open/close */
