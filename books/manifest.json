@@ -1253,6 +1253,13 @@
   "thumb": "books/thumb-0191.webp"
  },
  {
+  "no": "0192",
+  "title": "Submarine Adventure",
+  "level": "Level 7",
+  "file": "books/0192.json",
+  "thumb": "books/thumb-0192.webp"
+ },
+ {
   "no": "0193",
   "title": "The Bully",
   "level": "Level 7",
