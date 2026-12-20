@@ -551,6 +551,22 @@ function markShelf(no){
       pill.textContent = (on && !mob) ? ('正在读 · ' + lv) : (lv + ' · ' + el.dataset.no);
     }
   });
+  scrollShelfToCurrent();
+}
+/* keep the current book visible in the shelf: scroll it to near the top
+   (about two books showing above it) whenever the book changes —
+   covers picking a book, chain playback advancing, and first load */
+function scrollShelfToCurrent(){
+  const list = $('shelfList');
+  const el = list.querySelector('.shelf-item.on');
+  if (!el || el.style.display === 'none') return;
+  const lr = list.getBoundingClientRect(), er = el.getBoundingClientRect();
+  if (!er.height) return;
+  const want = (el.offsetHeight + 8) * 2 + 4;
+  const top = Math.max(0, list.scrollTop + (er.top - lr.top) - want);
+  if (Math.abs(top - list.scrollTop) < 2) return;
+  const smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  list.scrollTo({top, behavior: smooth ? 'smooth' : 'auto'});
 }
 function setTitles(e){
   $('bookTitle').textContent = e.title;
@@ -675,8 +691,8 @@ $('fullBtn').onclick = () => { fullMode ? stopSeq() : startFull(); };
 $('fabFull').onclick = () => { fullMode ? stopSeq() : startFull(); };
 /* shelf open/close */
 $('shelfCloseBtn').onclick = () => { if (window.innerWidth <= 680) document.body.classList.remove('shelf-open'); else document.body.classList.add('shelf-closed'); };
-$('shelfOpenBtn').onclick = () => document.body.classList.remove('shelf-closed');
-$('fabShelf').onclick = () => document.body.classList.add('shelf-open');
+$('shelfOpenBtn').onclick = () => { document.body.classList.remove('shelf-closed'); scrollShelfToCurrent(); };
+$('fabShelf').onclick = () => { document.body.classList.add('shelf-open'); scrollShelfToCurrent(); };
 $('drawerBackdrop').onclick = () => document.body.classList.remove('shelf-open');
 /* sheet */
 $('fabSettings').onclick = () => document.body.classList.add('sheet-open');
@@ -689,7 +705,7 @@ $('imgWrap').addEventListener('touchend', e => { if (tx === null) return; const 
 document.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { stopSeq(); gotoPage(page + 1, {read: true}); } if (e.key === 'ArrowLeft') { stopSeq(); gotoPage(page - 1, {read: true}); } });
 
 /* ---- redesign v1 mobile controls ---- */
-$('mShelfBtn').onclick = () => document.body.classList.add('shelf-open');
+$('mShelfBtn').onclick = () => { document.body.classList.add('shelf-open'); scrollShelfToCurrent(); };
 $('mSettingsBtn').onclick = () => document.body.classList.add('sheet-open');
 $('mFullBtn').onclick = () => { fullMode ? stopSeq() : startFull(); };
 (() => {
